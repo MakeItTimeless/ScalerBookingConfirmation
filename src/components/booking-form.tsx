@@ -1,8 +1,8 @@
 
 "use client"
 
-import { useFormState, useFormStatus } from "react-dom"
-import { useEffect, useRef, useState } from "react"
+import { useFormStatus } from "react-dom"
+import { useActionState, useEffect, useRef, useState } from "react"
 import { bookSession, type BookingFormState } from "@/app/actions"
 import { useToast } from "@/hooks/use-toast"
 import { cn } from "@/lib/utils"
@@ -37,7 +37,7 @@ function SubmitButton() {
 }
 
 export function BookingForm() {
-  const [state, formAction] = useFormState(bookSession, initialState);
+  const [state, formAction] = useActionState(bookSession, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
